@@ -1,0 +1,14 @@
+import { RecursiveCharacterTextSplitter } from "langchain/text_splitter";
+export async function splitDocuments(rawDocuments) {
+    console.log("Splitting Documents...");
+    const splitter = RecursiveCharacterTextSplitter.fromLanguage("html", {
+        chunkSize: 500,
+        chunkOverlap: 100,
+    });
+    const documentChunks = await splitter.splitDocuments(rawDocuments);
+    console.log(`${rawDocuments.length} documents split into ${documentChunks.length} chunks.`);
+    return documentChunks;
+}
+// const rawDocuments = await loadDocument();
+// await splitDocuments(rawDocuments);
+//# sourceMappingURL=splitDocuments.js.map
